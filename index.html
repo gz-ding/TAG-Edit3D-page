@@ -1,27 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TAG-Edit3D · 3D Scene Editing</title><meta name="description" content="Learning transferable edit directions with adaptive geometric guidance for single-reference 3D scene editing."><link rel="stylesheet" href="style.css"></head><body id="top">
-<header><a href="#top">TAG-Edit3D</a><nav aria-label="Project sections"><a href="#method">Method</a><a href="#comparisons">Comparisons</a><a href="#images">Results</a><a href="#videos">3DGS videos</a></nav></header>
-<div class="hero"><div><h1><span>TAG-Edit3D</span>Learning Transferable Edit Directions with Adaptive Geometric Guidance for 3D Scene Editing</h1>
-<div class="byline" aria-label="Authors and affiliations">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAG-Edit3D · 3D Scene Editing</title>
+  <meta name="description" content="Learning transferable edit directions with adaptive geometric guidance for single-reference 3D scene editing.">
+  <link rel="stylesheet" href="style.css?v=479451a3">
+  <script defer src="main.js?v=599680a5"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="34" height="36" viewBox="0 0 36 38" fill="currentColor" aria-hidden="true"><path d="m18 1 16 9-16 9-16-9z"/><path opacity=".75" d="m2 14 16 9 16-9v6l-16 9-16-9z"/><path opacity=".42" d="m2 24 16 9 16-9v5l-16 9-16-9z"/></svg>TAG-Edit3D</a>
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav aria-label="Project sections" id="navigation">
+      <a href="#top" aria-current="location">Overview</a>
+      <a href="#videos">3DGS Videos</a>
+      <a href="#method">Method</a>
+      <a href="#comparisons">Comparisons</a>
+      <a href="#images">Results</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="details">
+        <h1><span>TAG-<em>Edit3D</em></span>Learning Transferable Edit Directions <br>with Adaptive Geometric Guidance <br>for 3D Scene Editing</h1>
+        <div class="byline" aria-label="Authors and affiliations">
   <p class="authors"><span class="author">Guanzhi Ding<sup>1</sup></span>, <span class="author">Nanjie Yao<sup>1</sup></span>, <span class="author">Beizhen Zhao<sup>1</sup></span>, <span class="author">Sicheng Yu<sup>1</sup></span>, <span class="author">Qingsong Yan<sup>2</sup></span>, <span class="author">Haofan Ren<sup>2</sup></span>, <span class="author">Kaiyong Zhao<sup>2</sup></span>, <span class="author">Hao Wang<sup>1,*</sup></span></p>
   <p class="affiliations"><sup>1</sup> The Hong Kong University of Science and Technology (Guangzhou)<br><sup>2</sup> XGRIDS</p>
   <p class="correspondence"><sup>*</sup> Corresponding author: Hao Wang.</p>
 </div>
-<div class="links"><a href="https://arxiv.org/abs/2612.13320" title="Read the paper on arXiv"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>arXiv</a><a href="https://gz-ding.github.io/TAG-Edit3D-page/" title="TAG-Edit3D project page"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6"/></svg>Code (coming soon)</a></div></div></div>
-<main><section class="split"><div><h2>Editing beyond the reference view</h2><p>A single edited reference shows how an object should look from one viewpoint. As the camera moves, an editor must extend the requested change to newly visible surfaces and preserve details elsewhere in the scene. TAG-Edit3D learns a transferable edit direction from the image and text, then uses geometric evidence to guide how strongly the reference edit carries over to each target view.</p></div><figure><a href="assets/motivation.png" aria-label="Open full-size figure: Two failure cases involving a zebra-striped horse and a panda-style bear"><img src="assets/motivation.png" alt="Two failure cases involving a zebra-striped horse and a panda-style bear"></a><figcaption>The horse and bear illustrate two failure modes: edits can remain incomplete on unseen surfaces, or reference-specific details can appear where geometry does not support them.</figcaption></figure></section>
+<div class="links"><a href="https://arxiv.org/abs/2612.13320" title="Read the paper on arXiv"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>arXiv</a><a href="https://gz-ding.github.io/TAG-Edit3D-page/" title="TAG-Edit3D project page"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6"/></svg>Code (coming soon)</a></div>
+      </div>
+      <div class="demo" role="group" aria-label="Interactive comparison of the stone bear and its robotic edit">
+        <div class="surface">
+          <canvas width="1550" height="990" aria-hidden="true"></canvas>
+          <div class="splitter">
+            <div class="beam"><span><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m7 5-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+            <input type="range" aria-label="Compare original and edited bear" min="0" max="100" value="43">
+          </div>
+        </div>
+        <div class="legend"><button data-value="100">Original</button><button data-value="43" aria-label="Reset comparison"><svg width="29" height="14" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h27m-5-5 5 5-5 5M6 2 1 7l5 5"/></svg></button><button data-value="0">Edited</button></div>
+      </div>
+    </div>
+  </div>
+  <section class="wrap theater" id="videos">
+    <div class="media-head">
+      <h2>3D Gaussian edits</h2>
+      <div class="picker" role="group" aria-label="Choose a video">
+      <button aria-pressed="true"><span style="background-image:url('assets/videos/bicycle_02_seed_1048.jpg')"></span>Bicycle</button>
+<button aria-pressed="false"><span style="background-image:url('assets/videos/kitchen_05_seed_2081.jpg')"></span>Kitchen</button>
+<button aria-pressed="false"><span style="background-image:url('assets/videos/stone_horse_01_seed_1087.jpg')"></span>Stone horse</button>
+      </div>
+    </div>
+    <div class="movie" ><span>Original</span><span>Edited</span><video controls playsinline preload="metadata" loop poster="assets/videos/bicycle_02_seed_1048.jpg" aria-label="Bicycle, original and edited"><source src="assets/videos/bicycle_02_seed_1048.mp4" type="video/mp4"></video><button class="play" aria-label="Play Bicycle video"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M7 4a1 1 0 0 1 1.5-.86l17 10a1 1 0 0 1 0 1.72l-17 10A1 1 0 0 1 7 24z"/></svg></button></div>
+<div class="movie" hidden><span>Original</span><span>Edited</span><video controls playsinline preload="metadata" loop poster="assets/videos/kitchen_05_seed_2081.jpg" aria-label="Kitchen, original and edited"><source src="assets/videos/kitchen_05_seed_2081.mp4" type="video/mp4"></video><button class="play" aria-label="Play Kitchen video"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M7 4a1 1 0 0 1 1.5-.86l17 10a1 1 0 0 1 0 1.72l-17 10A1 1 0 0 1 7 24z"/></svg></button></div>
+<div class="movie" hidden><span>Original</span><span>Edited</span><video controls playsinline preload="metadata" loop poster="assets/videos/stone_horse_01_seed_1087.jpg" aria-label="Stone horse, original and edited"><source src="assets/videos/stone_horse_01_seed_1087.mp4" type="video/mp4"></video><button class="play" aria-label="Play Stone horse video"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M7 4a1 1 0 0 1 1.5-.86l17 10a1 1 0 0 1 0 1.72l-17 10A1 1 0 0 1 7 24z"/></svg></button></div>
+  </section>
+  <div class="paper"><div class="wrap">
+    <section class="split" id="overview"><div><h2>Editing beyond the reference view</h2><p>A single edited reference shows how an object should look from one viewpoint. As the camera moves, an editor must extend the requested change to newly visible surfaces and preserve details elsewhere in the scene. TAG-Edit3D learns a transferable edit direction from the image and text, then uses geometric evidence to guide how strongly the reference edit carries over to each target view.</p></div><figure><a href="assets/motivation.png" aria-label="Open full-size figure: Two failure cases involving a zebra-striped horse and a panda-style bear"><img src="assets/motivation.png" alt="Two failure cases involving a zebra-striped horse and a panda-style bear"></a><figcaption>The horse and bear illustrate two failure modes: edits can remain incomplete on unseen surfaces, or reference-specific details can appear where geometry does not support them.</figcaption></figure></section>
 <section id="method"><h2>Method</h2><p>Cross-View Edit Direction LoRA learns the requested change from image and text signals. During denoising, Geometry-Aware Direction Guidance adjusts the strength of reference propagation according to the geometric support available in each target view.</p><figure><a href="assets/framework.png" aria-label="Open full-size figure: Training and inference pipeline for Direction LoRA and Geometry-Aware Direction Guidance"><img src="assets/framework.png" alt="Training and inference pipeline for Direction LoRA and Geometry-Aware Direction Guidance"></a><figcaption>During training, image and text guidance supervise the edit direction. During inference, geometric support modulates that direction across target views.</figcaption></figure></section>
 <section id="comparisons"><h2>Qualitative comparisons</h2><p>Follow each row across methods to compare edit completion, preservation of the background, and agreement between viewpoints.</p><figure><a href="assets/comparison.png" aria-label="Open full-size figure: Comparison of seven baselines and TAG-Edit3D on bear, bonsai, face and person edits"><img src="assets/comparison.png" alt="Comparison of seven baselines and TAG-Edit3D on bear, bonsai, face and person edits"></a><figcaption>The source appears on the left and TAG-Edit3D on the right.</figcaption></figure></section>
 <section><h2>Quantitative results</h2><figure><a href="assets/quantitative-results.png" aria-label="Open the full-resolution quantitative comparison"><img src="assets/quantitative-results.png" width="2790" height="846" alt="Quantitative comparison of eight methods. TAG-Edit3D achieves the best reported result on all five metrics."></a><figcaption>Bold values mark the best result. Arrows indicate the preferred direction for each metric.</figcaption></figure></section>
-<section id="images"><h2>More multi-view edits</h2>
+
+  </div></div>
+  <div class="wrap"><section id="images"><h2>More multi-view edits</h2>
 <div class="result-grid">
 <article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><a href="assets/results/fangzhou_04_seed_70/source/frame_00017.png"><img src="assets/results/fangzhou_04_seed_70/source/frame_00017.png" alt="Fangzhou, view 1, original" loading="lazy"></a><a href="assets/results/fangzhou_04_seed_70/edited/frame_00017.png"><img src="assets/results/fangzhou_04_seed_70/edited/frame_00017.png" alt="Fangzhou, view 1, edited" loading="lazy"></a><a href="assets/results/fangzhou_04_seed_70/source/frame_00089.png"><img src="assets/results/fangzhou_04_seed_70/source/frame_00089.png" alt="Fangzhou, view 2, original" loading="lazy"></a><a href="assets/results/fangzhou_04_seed_70/edited/frame_00089.png"><img src="assets/results/fangzhou_04_seed_70/edited/frame_00089.png" alt="Fangzhou, view 2, edited" loading="lazy"></a></div></article>
 <article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><a href="assets/results/face_02_seed_1063/source/frame_00009.png"><img src="assets/results/face_02_seed_1063/source/frame_00009.png" alt="Face, view 1, original" loading="lazy"></a><a href="assets/results/face_02_seed_1063/edited/frame_00009.png"><img src="assets/results/face_02_seed_1063/edited/frame_00009.png" alt="Face, view 1, edited" loading="lazy"></a><a href="assets/results/face_02_seed_1063/source/frame_00025.png"><img src="assets/results/face_02_seed_1063/source/frame_00025.png" alt="Face, view 2, original" loading="lazy"></a><a href="assets/results/face_02_seed_1063/edited/frame_00025.png"><img src="assets/results/face_02_seed_1063/edited/frame_00025.png" alt="Face, view 2, edited" loading="lazy"></a></div></article>
 <article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><a href="assets/results/bear_03_seed_1044/source/frame_00066.png"><img src="assets/results/bear_03_seed_1044/source/frame_00066.png" alt="Bear, view 1, original" loading="lazy"></a><a href="assets/results/bear_03_seed_1044/edited/frame_00066.png"><img src="assets/results/bear_03_seed_1044/edited/frame_00066.png" alt="Bear, view 1, edited" loading="lazy"></a><a href="assets/results/bear_03_seed_1044/source/frame_00074.png"><img src="assets/results/bear_03_seed_1044/source/frame_00074.png" alt="Bear, view 2, original" loading="lazy"></a><a href="assets/results/bear_03_seed_1044/edited/frame_00074.png"><img src="assets/results/bear_03_seed_1044/edited/frame_00074.png" alt="Bear, view 2, edited" loading="lazy"></a></div></article>
 </div></section>
-<section id="videos"><h2>Edit 3D Gaussians</h2>
-<div class="result-grid">
-<article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><video controls playsinline preload="none" poster="assets/videos/bicycle_02_seed_1048.jpg" aria-label="Bicycle, original and edited"><source src="assets/videos/bicycle_02_seed_1048.mp4" type="video/mp4"></video></div></article>
-<article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><video controls playsinline preload="none" poster="assets/videos/kitchen_05_seed_2081.jpg" aria-label="Kitchen, original and edited"><source src="assets/videos/kitchen_05_seed_2081.mp4" type="video/mp4"></video></div></article>
-<article class="result-case"><div class="paired-media"><b>Original</b><b>Edited</b><video controls playsinline preload="none" poster="assets/videos/stone_horse_01_seed_1087.jpg" aria-label="Stone horse, original and edited"><source src="assets/videos/stone_horse_01_seed_1087.mp4" type="video/mp4"></video></div></article>
-</div></section></main>
-</body></html>
+</div>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><svg width="34" height="36" viewBox="0 0 36 38" fill="currentColor" aria-hidden="true"><path d="m18 1 16 9-16 9-16-9z"/><path opacity=".75" d="m2 14 16 9 16-9v6l-16 9-16-9z"/><path opacity=".42" d="m2 24 16 9 16-9v5l-16 9-16-9z"/></svg>TAG-Edit3D</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Enlarged figure"><div><img alt=""></div><button aria-label="Close enlarged figure">×</button></dialog>
+</body>
+</html>
