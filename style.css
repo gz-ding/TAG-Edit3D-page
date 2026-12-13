@@ -38,14 +38,13 @@ header {
   backdrop-filter: blur(24px);
   border-bottom: 1px solid #ffffff16;
 }
-header .wrap, footer, nav, .brand, .links, .links a, .media-head, .picker, .picker button, .legend {
+header .wrap, footer, nav, .links, .links a, .media-head, .picker, .picker button, .legend {
   display: flex;
   align-items: center;
 }
 header .wrap, footer, .media-head { justify-content: space-between; }
 header .wrap { height: var(--header); }
-.brand { gap: 11px; font-size: 21px; letter-spacing: -.027em; font-weight: 640; }
-.brand svg { width: 29px; height: 32px; color: var(--mint); }
+.brand { font-size: 21px; letter-spacing: -.027em; font-weight: 640; }
 nav { gap: clamp(23px, 3vw, 48px); font-size: 14px; font-weight: 480; color: #bac3d1; }
 nav a { position: relative; padding: 8px 0; }
 nav a:hover, nav [aria-current], footer a:hover { color: var(--mint); }
@@ -252,7 +251,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .menu[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg); }
   nav { display: none; background: #0d1219; border-bottom: 1px solid var(--line); }
   .menu[aria-expanded=true] + nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 8px; padding: 18px 0 28px; }
-  .brand svg { width: 25px; }
   .details { display: contents; }
   h1 { order: 1; font-size: clamp(16px,4.8vw,24px); margin-top: 40px; max-width: 540px; }
   h1 span { font-size: 14.3vw; }
